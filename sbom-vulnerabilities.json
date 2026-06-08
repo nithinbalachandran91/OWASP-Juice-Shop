@@ -1,0 +1,696 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-06-08T11:49:30.242Z",
+    "tools": [
+      {
+        "vendor": "Security Assessment Team",
+        "name": "Manual Security Scan",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT",
+      "name": "juice-shop",
+      "version": "20.1.0-SNAPSHOT",
+      "description": "Probably the most modern and sophisticated insecure web application",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jsonwebtoken@0.4.0",
+      "name": "jsonwebtoken",
+      "version": "0.4.0",
+      "purl": "pkg:npm/jsonwebtoken@0.4.0",
+      "description": "JSON Web Token implementation (symmetric and asymmetric)"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/express-jwt@0.1.3",
+      "name": "express-jwt",
+      "version": "0.1.3",
+      "purl": "pkg:npm/express-jwt@0.1.3",
+      "description": "JWT authentication middleware"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/js-yaml@3.14.0",
+      "name": "js-yaml",
+      "version": "3.14.0",
+      "purl": "pkg:npm/js-yaml@3.14.0",
+      "description": "YAML 1.2 parser and serializer"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/sanitize-html@1.4.2",
+      "name": "sanitize-html",
+      "version": "1.4.2",
+      "purl": "pkg:npm/sanitize-html@1.4.2",
+      "description": "Clean up user-submitted HTML"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pdfkit@0.11.0",
+      "name": "pdfkit",
+      "version": "0.11.0",
+      "purl": "pkg:npm/pdfkit@0.11.0",
+      "description": "A PDF generation library for Node.js"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/socket.io@3.1.2",
+      "name": "socket.io",
+      "version": "3.1.2",
+      "purl": "pkg:npm/socket.io@3.1.2",
+      "description": "Real-time bidirectional event-based communication"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/helmet@4.6.0",
+      "name": "helmet",
+      "version": "4.6.0",
+      "purl": "pkg:npm/helmet@4.6.0",
+      "description": "Help secure Express apps with various HTTP headers"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT",
+      "dependsOn": [
+        "pkg:npm/jsonwebtoken@0.4.0",
+        "pkg:npm/express-jwt@0.1.3",
+        "pkg:npm/js-yaml@3.14.0",
+        "pkg:npm/sanitize-html@1.4.2",
+        "pkg:npm/pdfkit@0.11.0",
+        "pkg:npm/socket.io@3.1.2",
+        "pkg:npm/helmet@4.6.0"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "vuln-jsonwebtoken-cve-2015-9235",
+      "id": "CVE-2015-9235",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-9235"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        287
+      ],
+      "description": "JWT token verification bypass vulnerability in jsonwebtoken",
+      "recommendation": "Upgrade to jsonwebtoken version 9.0.2 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/jsonwebtoken@0.4.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-jsonwebtoken-cve-2022-23529",
+      "id": "CVE-2022-23529",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-23529"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.6,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L"
+        }
+      ],
+      "cwes": [
+        347
+      ],
+      "description": "Improper verification of cryptographic signature in jsonwebtoken",
+      "recommendation": "Upgrade to jsonwebtoken version 9.0.0 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/jsonwebtoken@0.4.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-express-jwt-cve-2020-15084",
+      "id": "CVE-2020-15084",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15084"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        863
+      ],
+      "description": "Authentication bypass in express-jwt",
+      "recommendation": "Upgrade to express-jwt version 6.0.0 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/express-jwt@0.1.3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-js-yaml-cve-2021-32804",
+      "id": "CVE-2021-32804",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-32804"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        94
+      ],
+      "description": "Arbitrary code execution in js-yaml",
+      "recommendation": "Upgrade to js-yaml version 4.1.0 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@3.14.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-js-yaml-cve-2020-13822",
+      "id": "CVE-2020-13822",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-13822"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        400
+      ],
+      "description": "Denial of service in js-yaml",
+      "recommendation": "Upgrade to js-yaml version 3.14.1 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@3.14.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-sanitize-html-cve-2021-26539",
+      "id": "CVE-2021-26539",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26539"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        79
+      ],
+      "description": "XSS bypass in sanitize-html",
+      "recommendation": "Upgrade to sanitize-html version 2.3.2 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/sanitize-html@1.4.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-sanitize-html-cve-2022-25887",
+      "id": "CVE-2022-25887",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-25887"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 6.1,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "cwes": [
+        79
+      ],
+      "description": "Cross-site scripting in sanitize-html",
+      "recommendation": "Upgrade to sanitize-html version 2.7.1 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/sanitize-html@1.4.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-pdfkit-cve-2024-21506",
+      "id": "CVE-2024-21506",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21506"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        1321
+      ],
+      "description": "Prototype pollution in pdfkit",
+      "recommendation": "Upgrade to pdfkit version 0.15.0 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/pdfkit@0.11.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-socket-io-cve-2022-2421",
+      "id": "CVE-2022-2421",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-2421"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        942
+      ],
+      "description": "CORS bypass in socket.io",
+      "recommendation": "Upgrade to socket.io version 4.5.2 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/socket.io@3.1.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-socket-io-cve-2023-32695",
+      "id": "CVE-2023-32695",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32695"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "cwes": [
+        400
+      ],
+      "description": "Insufficient validation in socket.io",
+      "recommendation": "Upgrade to socket.io version 4.6.2 or later",
+      "affects": [
+        {
+          "ref": "pkg:npm/socket.io@3.1.2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-sql-injection-login",
+      "id": "CUSTOM-SQL-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/routes/login.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 10.0,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        89
+      ],
+      "description": "SQL Injection vulnerability in login route at routes/login.ts:34. Direct string concatenation in SQL query allows authentication bypass and database compromise.",
+      "detail": "The login function uses unsanitized user input directly in SQL query: `SELECT * FROM Users WHERE email = '${req.body.email}' AND password = '${security.hash(req.body.password)}'`",
+      "recommendation": "Use parameterized queries or ORM methods to prevent SQL injection. Replace raw SQL with Sequelize parameterized queries.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-path-traversal-upload",
+      "id": "CUSTOM-PATH-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/routes/fileUpload.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 9.1,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        22
+      ],
+      "description": "Path Traversal vulnerability in file upload at routes/fileUpload.ts:31-36. Allows arbitrary file write through ZIP file extraction.",
+      "detail": "Insufficient path validation allows attackers to write files outside intended directory using '../' sequences in ZIP file entries.",
+      "recommendation": "Validate and sanitize file paths. Use path.basename() and verify resolved paths are within allowed directory.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-xxe-injection",
+      "id": "CUSTOM-XXE-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/routes/fileUpload.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 9.1,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        611
+      ],
+      "description": "XML External Entity (XXE) Injection vulnerability in file upload at routes/fileUpload.ts:70-96. Allows file disclosure and SSRF attacks.",
+      "detail": "XML parser processes external entities without restriction, enabling attackers to read local files (/etc/passwd, system.ini) and perform SSRF attacks.",
+      "recommendation": "Disable external entity processing in XML parser configuration. Use safe XML parsing libraries with XXE protection enabled.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-cors-misconfiguration",
+      "id": "CUSTOM-CORS-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/server.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        942
+      ],
+      "description": "CORS Misconfiguration at server.ts:181-183. Allows all origins without restriction, enabling cross-origin attacks.",
+      "detail": "Application uses cors() middleware without origin restrictions: app.use(cors()). This allows any website to make authenticated requests.",
+      "recommendation": "Configure CORS with specific allowed origins. Use whitelist of trusted domains and enable credentials only for trusted origins.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-weak-password-hashing",
+      "id": "CUSTOM-CRYPTO-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/models/user.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        327,
+        916
+      ],
+      "description": "Weak Password Hashing at models/user.ts:77. Uses MD5 for password hashing which is cryptographically broken.",
+      "detail": "Password hashing uses security.hash() which implements MD5, a broken cryptographic algorithm vulnerable to collision attacks and rainbow tables.",
+      "recommendation": "Replace MD5 with bcrypt, scrypt, or Argon2 with appropriate work factors. Use bcrypt with cost factor of 12 or higher.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-yaml-deserialization",
+      "id": "CUSTOM-DESER-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/routes/fileUpload.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        502
+      ],
+      "description": "Unsafe YAML Deserialization at routes/fileUpload.ts:101-131. Allows code execution through YAML bomb attacks.",
+      "detail": "YAML parsing uses vm.runInContext with user-controlled data, enabling code execution and DoS through YAML bombs.",
+      "recommendation": "Use safe YAML loading methods. Implement schema validation and disable code execution in YAML parser.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-authorization-bypass",
+      "id": "CUSTOM-AUTH-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/server.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "cwes": [
+        862
+      ],
+      "description": "Missing Authorization Check at server.ts:370. Product modification endpoint lacks authorization, allowing unauthorized updates.",
+      "detail": "Authorization middleware commented out: // app.put('/api/Products/:id', security.isAuthorized()). Allows any user to modify products.",
+      "recommendation": "Uncomment and enforce authorization middleware. Implement role-based access control for product modifications.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-rate-limit-bypass",
+      "id": "CUSTOM-AUTH-002",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/server.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        307
+      ],
+      "description": "Rate Limiting Bypass at server.ts:346. Trusts X-Forwarded-For header, allowing brute force attacks.",
+      "detail": "Rate limiting uses X-Forwarded-For header which can be spoofed: keyGenerator ({ headers, ip }) { return headers['X-Forwarded-For'] ?? ip }",
+      "recommendation": "Use only IP address for rate limiting. Do not trust X-Forwarded-For header without proper validation.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-directory-listing",
+      "id": "CUSTOM-CONFIG-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/server.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "cwes": [
+        548
+      ],
+      "description": "Directory Listing Enabled at server.ts:269-283. Exposes sensitive files through /ftp, /support/logs, and /encryptionkeys endpoints.",
+      "detail": "Directory browsing enabled for sensitive paths containing logs, encryption keys, and uploaded files.",
+      "recommendation": "Disable directory listing for sensitive paths. Implement proper access controls and authentication.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vuln-password-disclosure",
+      "id": "CUSTOM-INFO-001",
+      "source": {
+        "name": "Manual Code Review",
+        "url": "file://OWASP-Juice-Shop/routes/currentUser.ts"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "Manual Assessment"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "cwes": [
+        200
+      ],
+      "description": "Password Hash Disclosure at routes/currentUser.ts:52. Allows authenticated users to retrieve password hashes via fields parameter.",
+      "detail": "API endpoint accepts fields parameter that can include 'password', exposing password hashes to authenticated users.",
+      "recommendation": "Always exclude password field from API responses. Implement field filtering whitelist instead of blacklist.",
+      "affects": [
+        {
+          "ref": "pkg:npm/juice-shop@20.1.0-SNAPSHOT"
+        }
+      ]
+    }
+  ]
+}
